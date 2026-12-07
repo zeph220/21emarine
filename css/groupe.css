@@ -1,0 +1,319 @@
+:root {
+	--marine: #12263f;
+	--marine-clair: #1d3a5f;
+	--vert: #2f6f4f;
+	--rouge: #c33c3c;
+	--gris: #5f6b7a;
+	--gris-clair: #f2f4f6;
+	--or: #d9a441;
+	--blanc: #ffffff;
+	--texte: #232a33;
+}
+
+* {
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: var(--blanc);
+	color: var(--texte);
+	font-family: "Nunito Sans", sans-serif;
+	line-height: 1.7;
+}
+
+h1, h2, h3 {
+	font-family: "Baloo 2", sans-serif;
+	line-height: 1.2;
+}
+
+sup {
+	font-size: 0.6em;
+}
+
+.souligne {
+	text-decoration: underline;
+	text-decoration-color: var(--rouge);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+}
+
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding: 0.75rem 1.5rem;
+	background-color: rgba(18, 38, 63, 0.9);
+	backdrop-filter: blur(8px);
+}
+
+.logo {
+	justify-self: start;
+	display: flex;
+	align-items: center;
+}
+
+.logo img {
+	height: 48px;
+	width: auto;
+	display: block;
+}
+
+.nav {
+	justify-self: center;
+	display: flex;
+	gap: 2rem;
+}
+
+.nav a {
+	text-decoration: none;
+	color: var(--blanc);
+	font-weight: 700;
+	padding: 0.25rem 0;
+	border-bottom: 2px solid transparent;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav a:hover {
+	color: var(--or);
+	border-bottom-color: var(--or);
+}
+
+.nav a.actif {
+	color: var(--or);
+	border-bottom-color: var(--or);
+}
+
+.header-right {
+	justify-self: end;
+	width: 48px;
+}
+
+.hero {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 1.25rem;
+	padding: 6rem 1.5rem 3rem;
+	background-color: var(--marine);
+	background-image:
+		radial-gradient(ellipse at 50% 120%, rgba(47, 111, 79, 0.45) 0%, rgba(18, 38, 63, 0) 60%),
+		linear-gradient(160deg, rgba(18, 38, 63, 0.96) 0%, rgba(29, 58, 95, 0.9) 100%),
+		url("../assets/favicon.svg");
+	background-size: cover, cover, 42rem;
+	background-position: center, center, center 115%;
+	background-repeat: no-repeat;
+}
+
+.hero-titre {
+	font-size: clamp(2.6rem, 7vw, 5rem);
+	font-weight: 800;
+	color: var(--blanc);
+	text-decoration: underline;
+	text-decoration-color: var(--rouge);
+	text-decoration-thickness: 4px;
+	text-underline-offset: 12px;
+}
+
+.hero-devise {
+	font-size: 1.35rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	color: var(--or);
+}
+
+.ruban {
+	height: 6px;
+	background: linear-gradient(90deg, var(--vert) 0% 33%, var(--or) 33% 66%, var(--rouge) 66% 100%);
+}
+
+.bienvenue {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 4rem 1.5rem 1rem;
+	text-align: center;
+}
+
+.bienvenue h2 {
+	font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+	color: var(--marine);
+}
+
+.troupe {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 1rem;
+}
+
+.fiche {
+	background-color: var(--blanc);
+	border-radius: 14px;
+	box-shadow: 0 10px 26px rgba(18, 38, 63, 0.14);
+	border-top: 4px solid var(--or);
+	padding: 2rem 1.75rem;
+}
+
+.fiche h2 {
+	font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+	color: var(--marine);
+	margin-bottom: 1.25rem;
+}
+
+.fiche p {
+	margin-bottom: 1rem;
+	font-size: 1.05rem;
+}
+
+.fiche p:last-child {
+	margin-bottom: 0;
+}
+
+.fiche-liste {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.fiche-liste div {
+	display: grid;
+	grid-template-columns: 12rem 1fr;
+	gap: 1rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid rgba(18, 38, 63, 0.12);
+}
+
+.fiche-liste div:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.fiche-liste dt {
+	font-weight: 700;
+	color: var(--vert);
+}
+
+.equipages {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 3rem 1.5rem 1rem;
+}
+
+.equipages h2 {
+	font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+	color: var(--marine);
+	text-align: center;
+	margin-bottom: 2.5rem;
+}
+
+.equipages-grille {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 2rem;
+}
+
+.carte {
+	background-color: var(--blanc);
+	border-radius: 14px;
+	box-shadow: 0 10px 26px rgba(18, 38, 63, 0.14);
+	padding: 2rem 1.75rem;
+	border-top: 4px solid var(--gris);
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.carte-milandre {
+	border-top-color: var(--vert);
+}
+
+.carte-fregate {
+	border-top-color: var(--or);
+}
+
+.carte-exocet {
+	border-top-color: var(--rouge);
+}
+
+.carte-icone {
+	width: 3.5rem;
+	height: 3.5rem;
+}
+
+.carte-milandre .carte-icone {
+	color: var(--vert);
+}
+
+.carte-fregate .carte-icone {
+	color: var(--or);
+}
+
+.carte-exocet .carte-icone {
+	color: var(--rouge);
+}
+
+.carte h3 {
+	font-size: 1.5rem;
+	color: var(--marine);
+}
+
+.carte p {
+	font-size: 1rem;
+}
+
+.carte-lien {
+	margin-top: auto;
+	font-weight: 700;
+	color: var(--gris);
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.contact {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 3rem 1.5rem 4rem;
+}
+
+.lien-externe {
+	color: var(--marine);
+	font-weight: 700;
+	text-decoration-color: var(--rouge);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+.lien-externe:hover {
+	color: var(--vert);
+}
+
+.footer {
+	background-color: var(--marine);
+	color: rgba(255, 255, 255, 0.85);
+	text-align: center;
+	padding: 1.5rem;
+	font-size: 0.95rem;
+	border-top: 4px solid var(--or);
+}
+
+@media (max-width: 48rem) {
+	.nav {
+		gap: 1rem;
+	}
+
+	.nav a {
+		font-size: 0.9rem;
+	}
+
+	.fiche-liste div {
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
+	}
+}
